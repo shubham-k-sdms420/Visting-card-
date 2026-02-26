@@ -80,6 +80,7 @@
   .logo-img {
     width: 52px;
     height: 52px;
+    object-fit: contain;
     filter: drop-shadow(0 0 12px rgba(255,69,0,0.6));
   }
 
@@ -532,17 +533,7 @@
   <!-- Header -->
   <div class="header">
     <div class="logo-wrap">
-      <!-- Inline SVG version of the orange arc logo -->
-      <svg class="logo-img" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="og" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" style="stop-color:#FF4500"/>
-            <stop offset="100%" style="stop-color:#FF6B35"/>
-          </linearGradient>
-        </defs>
-        <path d="M 50 10 A 40 40 0 1 1 15 65" fill="none" stroke="url(#og)" stroke-width="14" stroke-linecap="round"/>
-        <path d="M 50 10 A 40 40 0 0 0 15 65" fill="none" stroke="rgba(255,100,30,0.3)" stroke-width="14" stroke-linecap="round"/>
-      </svg>
+      <img class="logo-img" src="logo-transparent.png" alt="Stark Digital" />
       <div class="logo-text">
         <h1>STARK DIGITAL</h1>
         <span>MEDIA SERVICES PVT. LTD.</span>
