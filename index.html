@@ -761,6 +761,52 @@ function getAIResponse(userMsg) {
   const industry = (userIndustry || '').toLowerCase();
   const name = userName || 'there';
 
+  // —— Extended convo: 10 Q&As — many phrasings map to same answer ——
+  // Q1: What is Stark Digital / who are you
+  if (/\b(what is stark|who is stark|stark digital (is|media|pvt)|who are you|tell me about (stark|you|your company|the company)|about (stark|your company|you)|describe (stark|your company)|intro(duction)?|what (kind of )?company|brief (about|on) (stark|you))\b/.test(lower) || (/\b(stark|company)\b/.test(lower) && /\b(what|who|about|tell|describe)\b/.test(lower) && lower.length < 60)) {
+    return "We are Stark Digital Media Services Pvt. Ltd. — a technology company headquartered in Pune, India. With 14+ years of experience, we build AI-powered software solutions for startups, enterprises, and government organizations. We've worked across 15+ countries and 25+ industries, and our focus right now is heavily on making AI practical and impactful for real businesses.\n\n" + CONTACT_LINE;
+  }
+  // Q2: What services do you offer / provide
+  if (/\b(service|services)\b/.test(lower) && /\b(what|which|list|tell|offer|provide|give|have|do|types?|kinds?|range|offerings)\b/.test(lower) ||
+      /\b(what do you (do|offer|provide|give)|what (do you )?(offer|provide)|services you (offer|provide)|what (can you |do you )?(build|develop)|what (all )?do you do)\b/.test(lower)) {
+    return "We offer a wide range — AI Development, Custom Software Development, Website & Mobile App Development, Full Stack, Frontend & Backend Development, UI/UX Design, QA Testing & Automation, RAG as a Service, and Dedicated Team outsourcing. If your business has a tech challenge, there's a good chance we've already solved something similar.\n\n" + CONTACT_LINE;
+  }
+  // Q3: Government clients
+  if (/\b(government|govt|gov |public sector|municipal|pmc|pcmc|drdo|government (client|project|work)|work (with|for) (government|govt)|govt (client|project)|do you work with (government|govt))\b/.test(lower)) {
+    return "Yes, and we're quite proud of it. We've worked with Pune Municipal Corporation (PMC), PCMC, DRDO, the Directory of Municipal Administration, and the Direct Benefit Transfer program. Government projects come with their own level of complexity and we know exactly how to handle them.\n\n" + CONTACT_LINE;
+  }
+  // Q4: Technologies / tech stack
+  if (/\b(technolog(y|ies)|tech(nology)?|stack|framework|tools?|language|programming)\b/.test(lower) && /\b(what|which|use|work with|you use|your (tech|stack)|expertise)\b/.test(lower) ||
+      /\b(what (tech|technologies|tools)|which (tech|technologies|tools)|tech stack|your stack|technologies (do you )?(use|work with))\b/.test(lower)) {
+    return "Our team of 75+ experts works across 20+ technologies — React, Node.js, Python, Laravel, Django, Angular, Next.js, PHP, Java, .NET, AWS, Azure, MongoDB, PostgreSQL, Shopify, WordPress, and more. On the AI side, we build with modern ML frameworks, LLMs, and automation pipelines tailored to your specific use case.\n\n" + CONTACT_LINE;
+  }
+  // Q5: Engagement / working model
+  if (/\b(engage|engagement|working model|engagement model|how (do you )?work (with clients?)?|dedicated team|outsourcing|outsource|collaboration (model)?|working (with you|model)|hire (you|team)|(your )?work (model|process))\b/.test(lower) ||
+      /\b(do you (provide|offer) (dedicated|team)|team (model|structure))\b/.test(lower)) {
+    return "We offer two flexible models. First is Dedicated Teams — where a team works exclusively on your project as an extension of your own. Second is Software Development Outsourcing — where you hand us the project and we take full ownership of delivery. Both scale with your needs.\n\n" + CONTACT_LINE;
+  }
+  // Q6: Projects / clients / portfolio
+  if (/\b(project|projects|client|clients|portfolio|case stud(y|ies)|delivered|completed|worked with|experience|how many|who (have you |did you )?(worked with|partnered)|brands? (you )?(work|worked)|past (client|project))\b/.test(lower) &&
+      (/\b(how many|how much|list|name|who|which|tell|about|your (client|project|work))\b/.test(lower) || /\b(600|50\+|delivered|clients?|projects?)\b/.test(lower))) {
+    return "We've successfully delivered 600+ projects for 50+ global brands. Some of our clients include Brady, DRDO, Devdent, Bundlefi, Padlink, Chellaram Wellness Centre, Lansvale Motor Group, and Protegrity — spanning healthcare, retail, finance, government, and more.\n\n" + CONTACT_LINE;
+  }
+  // Q7: Where based / international
+  if (/\b(where (are you |is (stark|your company) )?(based|located|situated)|where (do you )?operate|(headquarter|office|location|based in)|international|global|countries?|overseas|work (globally|internationally)|(your )?presence)\b/.test(lower)) {
+    return "Our headquarters is in Pune, India, and we have presence in Canada, USA, and Kuwait. We've delivered projects across 15+ countries so working with international clients is something we do regularly and comfortably.\n\n" + CONTACT_LINE;
+  }
+  // Q8: What makes you different / why choose
+  if (/\b(different|unique|why (choose|pick|select) (you|stark)|why (you|stark)|what (makes|sets) you (apart|different)|advantage|better than|(your )?edge|different from (other|competitor)|what('s| is) (so )?special)\b/.test(lower)) {
+    return "Honestly, a few things. We lead with AI — it's not an add-on for us, it's at the core of what we build. We have rare experience in the government sector that most dev companies simply don't. And with 14+ years and 600+ projects behind us, we don't just promise results — we have the track record to back it up.\n\n" + CONTACT_LINE;
+  }
+  // Q9: Get started / discuss project
+  if (/\b(get started|how (do i|can i|to) (start|begin|proceed)|discuss (my )?project|talk (to you|about (my )?project)|book (a )?call|discovery call|(want to )?(start|work with you)|next step|reach (you|out)|contact (to start|for project)|(how|way) to (start|engage)|onboard)\b/.test(lower)) {
+    return "Easy — just book a discovery call with us at https://www.starkdigital.net/ From there, we understand your needs, put together the right team, and get moving — usually within days. The process is straightforward: Discovery Call → Team Selection → Onboarding → Execution.\n\n" + CONTACT_LINE;
+  }
+  // Q10: Support / maintenance
+  if (/\b(support|maintenance|post[- ]?launch|after (launch|release|go live)|ongoing (support|maintenance)|sla|post (launch|release)|(do you )?(provide|offer) (support|maintenance)|post[- ]?delivery|after (delivery|handover)|keep (running|maintaining))\b/.test(lower)) {
+    return "Absolutely. We don't just build and disappear. Once your product is live, we stay involved to make sure things run smoothly. For specific support terms and SLAs, we customize that based on your project — just bring it up during your discovery call and we'll sort it out together.\n\n" + CONTACT_LINE;
+  }
+
   // First message / intro: industry-specific detailed insight
   if (lower.includes("what can stark digital") || lower.includes("mind-blowing") || lower.includes("do for a business like mine") || (lower.includes("hi") && lower.includes("i'm"))) {
     const byIndustry = {
