@@ -574,6 +574,12 @@
           <input type="text" id="userName" placeholder="e.g. Rahul Sharma" />
         </div>
         <div class="form-group">
+          <label>YOUR COMPANY</label>
+          <input type="text" id="userCompany" placeholder="e.g. Stark Digital" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
           <label>YOUR INDUSTRY</label>
           <select id="userIndustry">
             <option value="">Select industry...</option>
@@ -589,6 +595,16 @@
             <option>Media & Entertainment</option>
             <option>Other</option>
           </select>
+        </div>
+        <div class="form-group">
+          <label>EMAIL ADDRESS</label>
+          <input type="email" id="userEmail" placeholder="e.g. you@company.com" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>MOBILE NUMBER</label>
+          <input type="tel" id="userPhone" placeholder="e.g. +91 9876543210" />
         </div>
       </div>
       <button class="btn-primary" id="startBtn" onclick="startChat()">
@@ -666,18 +682,45 @@ Your job: Generate personalized, insightful, exciting responses that make the pe
 let chatHistory = [];
 let userName = '';
 let userIndustry = '';
+let userCompany = '';
+let userEmail = '';
+let userPhone = '';
+
+// TODO: change this to your deployed Flask backend URL when you host it
+const LEAD_API_URL = '/submit_lead';
 
 async function startChat() {
   userName = document.getElementById('userName').value.trim();
   userIndustry = document.getElementById('userIndustry').value;
+  userCompany = document.getElementById('userCompany').value.trim();
+  userEmail = document.getElementById('userEmail').value.trim();
+  userPhone = document.getElementById('userPhone').value.trim();
 
-  if (!userName || !userIndustry) {
-    alert('Please fill in your name and industry to get your personalized AI insight!');
+  if (!userName || !userCompany || !userIndustry || !userEmail || !userPhone) {
+    alert('Please fill in name, company, industry, email, and mobile number to get your personalized AI insight.');
     return;
   }
 
   document.getElementById('startBtn').disabled = true;
   document.getElementById('startBtn').textContent = '🔄 Generating your insight...';
+
+  // Fire-and-forget: send lead details to backend CSV
+  try {
+    fetch(LEAD_API_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        name: userName,
+        industry: userIndustry,
+        company: userCompany,
+        email: userEmail,
+        phone: userPhone,
+        source: 'visiting-card-ai'
+      })
+    }).catch(() => {});
+  } catch (e) {
+    // Ignore errors here so chat still starts
+  }
 
   document.getElementById('introForm').style.display = 'none';
   document.getElementById('chatBox').style.display = 'flex';
