@@ -593,6 +593,10 @@
             <option>Education</option>
             <option>Immigration & Visa</option>
             <option>Media & Entertainment</option>
+            <option>IT & Software Services</option>
+            <option>FinTech & Digital Banking</option>
+            <option>SaaS & Product Startups</option>
+            <option>Consulting & Professional Services</option>
             <option>Other</option>
           </select>
         </div>
@@ -698,6 +702,19 @@ async function startChat() {
 
   if (!userName || !userCompany || !userIndustry || !userEmail || !userPhone) {
     alert('Please fill in name, company, industry, email, and mobile number to get your personalized AI insight.');
+    return;
+  }
+
+  // Basic email & phone validation
+  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  if (!emailPattern.test(userEmail)) {
+    alert('Please enter a valid email address.');
+    return;
+  }
+
+  const phoneDigits = userPhone.replace(/\D/g, '');
+  if (phoneDigits.length < 10 || phoneDigits.length > 15) {
+    alert('Please enter a valid mobile number with 10–15 digits.');
     return;
   }
 
